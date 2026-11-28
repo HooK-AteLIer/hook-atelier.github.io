@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HooK-AteLIer — Хук Ателье для близких</title>
 <meta name="description" content="HooK-AteLIer — Хук Ателье для близких: сайт, Карты и видео по вашей мерке. Таплинки, лендинги, брендинг, рилсы. Цены от 2 400 ₽.">
-<meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#322539">
+
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="HooK-AteLIer">
@@ -22,10 +22,7 @@
 <link rel="apple-touch-icon" href="assets/logo-mark.svg?v=827beb53">
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=3878be63">
 <link rel="stylesheet" href="assets/tokens.css?v=00024804">
-<script>
-  // Тема, выбранная вручную, — общий ключ с брендбуком; без него — как в системе.
-  try { var t = localStorage.getItem('ha-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-</script>
+
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -236,6 +233,77 @@
   }
   .wm { font-family: var(--f-display); font-weight: 500; }
   .wm b { font-weight: 900; color: var(--c-accent); }
+
+  :root, :root[data-theme="light"], :root[data-theme="dark"] {
+    --c-bg:#322539; --c-surface:#403047; --c-text:#FFF4EB;
+    --c-muted:#DFCADD; --c-accent:#F4B99D; --c-accent-2:#B394B4;
+    color-scheme:dark;
+  }
+  body {background-image:none;overflow-x:clip}
+  .tape,.portrait,.theme-btn,.logo,.sr,.sec-head .n {display:none}
+  .page{width:min(1140px,100% - 48px);display:block;padding:0 0 80px}
+  .id{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);column-gap:100px;row-gap:0;padding-bottom:76px}
+  .id-top{grid-column:1/-1;padding:30px 0 26px;border-bottom:1px solid #78617E;margin-bottom:68px;align-items:center}
+  .brand-name{font-family:var(--f-text);font-size:27px;font-weight:500;letter-spacing:-1px;line-height:1.2}
+  .brand-note{font-size:13px;color:var(--c-muted);margin-top:5px}
+  .welcome-note{font-size:14px;text-align:right;color:var(--c-muted)}
+  .id>.rise.d2{display:none}
+  .tagline{grid-column:1;grid-row:2/5;font:400 clamp(40px,5.6vw,68px)/1.1 var(--f-display);letter-spacing:-2px;margin:0;max-width:650px}
+  .lead{grid-column:2;font-size:17px;line-height:1.75;margin:5px 0 26px;max-width:440px}
+  .lead .hello,.lead .for{display:none}
+  .lead p{margin:0 0 18px}
+  .contacts{grid-column:2;gap:12px}
+  .btn.main{background:var(--c-accent);color:var(--c-bg);border:0;box-shadow:none;border-radius:30px;font-size:15px;letter-spacing:0;padding:17px 23px;min-height:56px}
+  .btn.main:hover{background:#FFD3BB;transform:none}
+  .contact-alternatives{font-size:13px}
+  main{gap:76px}
+  .section-intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}
+  .sec-head{margin-bottom:28px;gap:10px}
+  .sec-head h2{font:400 clamp(32px,4vw,46px)/1.15 var(--f-display);letter-spacing:-1px}
+  .sec-head p{font-size:15px;max-width:550px;color:var(--c-muted)}
+  .works{gap:28px}
+  .work{background:transparent;border-radius:0;overflow:visible}
+  .work .shot{border-radius:16px;background:#261C2C}
+  .work.wide .shot{aspect-ratio:2.15}
+  .work .body{padding:20px 0 6px;gap:7px}
+  .work h3{font:500 23px/1.2 var(--f-text);letter-spacing:-.5px}
+  .work p{font-size:14px}
+  .status{font-size:10px;letter-spacing:.03em;text-transform:none;top:14px;left:14px}
+  .status.live{background:#FFF4EB;color:#322539}
+  .status.live::before{background:#7B4968;box-shadow:none;animation:none}
+  .status.concept{background:#322539;color:#FFF4EB;border:1px solid #A88CAF}
+  .work a.go{font-size:14px;margin-top:8px;font-weight:400}
+  .work .shot.phone{background:#48364C}
+  .tag{display:block;border:1px solid #78617E;border-radius:16px;padding:24px;background:transparent}
+  .tag .pct{font:400 32px/1 var(--f-display);margin-right:16px}
+  .tag p{margin-top:10px;max-width:640px}
+  .price-groups{gap:36px 64px;margin-top:34px}
+  .group h3{font-size:19px;letter-spacing:0;text-transform:none;font-weight:500;border-bottom:1px solid #A88CAF;padding-bottom:12px}
+  .group li{border-bottom:1px solid #65516B;gap:14px;padding:15px 0}
+  .group li .dots{border:0}
+  .group li .price{font:500 16px/1.2 var(--f-text);color:var(--c-text)}
+  .group li .name{font-size:14px}
+  .final{background:#E9D6DF;color:#322539;border-radius:22px;padding:clamp(28px,5vw,58px)}
+  .final::before{display:none}
+  .final h2{font:400 clamp(34px,5vw,54px)/1.12 var(--f-display);letter-spacing:-1px;max-width:660px}
+  .final h2 em{font-style:normal;color:inherit}
+  .final p{opacity:1;margin-top:18px}
+  .final .btn.main{background:#322539;color:#FFF4EB}
+  .final a.plain{text-decoration-color:currentColor}
+  footer{width:min(1140px,100% - 48px);border-top:1px solid #78617E;padding:28px 0 38px}
+  .rise{animation:none}
+  .wm{font-family:var(--f-text);font-weight:500}.wm b{font-weight:500;color:inherit}
+  @media(max-width:760px){
+    .page{width:calc(100% - 40px);padding-bottom:48px}
+    .id{grid-template-columns:1fr;row-gap:0;padding-bottom:54px}
+    .id-top{margin-bottom:38px;padding-top:24px}
+    .brand-name{font-size:24px}.welcome-note{font-size:12px;max-width:112px}
+    .tagline{grid-column:1;grid-row:auto;font-size:clamp(37px,8vw,55px);letter-spacing:-1.4px;margin-bottom:26px}
+    .lead,.contacts{grid-column:1}.lead{font-size:16px;margin-bottom:18px}
+    main{gap:52px}.works{gap:24px}.work.wide .shot{aspect-ratio:1.6}
+    .price-groups{grid-template-columns:1fr;gap:28px}.tag .pct{display:block;margin-bottom:12px}
+    footer{width:calc(100% - 40px);gap:12px}
+  }
 </style>
 </head>
 <body>
@@ -244,29 +312,13 @@
 <div class="page">
   <!-- Визитка: кто, что, связь -->
   <header class="id">
-    <div class="id-top rise d1">
-      <div class="portrait">
-        <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="63" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 6"/></svg>
-        <img src="assets/logo-mark.svg?v=827beb53" width="100" height="100" alt="Знак HooK-AteLIer — крючок-игла">
-        <span class="portrait-note">здесь будет фото команды</span>
-      </div>
-      <button class="theme-btn" type="button" id="themeBtn" aria-label="Переключить тему">Тема</button>
-    </div>
+    <div class="id-top rise d1"><div><div class="brand-name">Хук Ателье</div><div class="brand-note">для «близких»</div></div><div class="welcome-note">С вниманием<br>к вашему делу</div></div>
 
-    <div class="rise d2">
-      <h1 class="sr">HooK-AteLIer</h1>
-      <img class="logo logo-light" src="assets/logo-main.svg?v=02bfc11b" width="365" height="96" alt="HooK-AteLIer">
-      <img class="logo logo-dark" src="assets/logo-mono.svg?v=ee32328d" width="365" height="96" alt="HooK-AteLIer">
-    </div>
+    
 
-    <p class="tagline rise d3">Внимание, <em>сшитое</em> по&nbsp;мерке</p>
+    <h1 class="tagline rise d3">Красиво рассказать<br>о вашем деле.</h1>
 
-    <div class="lead rise d4">
-      <p class="hello">Здравствуйте, рады вам!</p>
-      <p>Мы делаем так, чтобы ваше дело замечали и&nbsp;выбирали: страница, карточка на&nbsp;Яндекс Картах и&nbsp;короткие видео&nbsp;— в&nbsp;одном стиле, под&nbsp;ключ.</p>
-      <p>Работаем как для близких: бережно, честно и&nbsp;<b>по&nbsp;цене, которую называем сразу</b>. AI помогает нам успевать больше, а&nbsp;душу вкладываем сами.</p>
-      <p class="for">Барбершопы и&nbsp;салоны · ремонт и&nbsp;мебель · клиники · эксперты</p>
-    </div>
+    <div class="lead rise d4"><p>Соберём сайт, визуальный стиль и видео, в которых узнают вас.</p><p>Начнём со знакомства и хорошего разговора. Вы расскажете о своём деле, мы предложим план и назовём цену.</p></div>
 
     <nav class="contacts rise d5" aria-label="Связь">
       <a class="btn main" href="https://t.me/tonishah88x" target="_blank" rel="noopener">Обсудить проект в Telegram →</a>
@@ -279,67 +331,12 @@
   </header>
 
   <main>
-    <!-- Услуги и цены -->
-    <section aria-labelledby="h-price" class="rise d4">
-      <div class="sec-head">
-        <span class="n" aria-hidden="true">01</span>
-        <h2 id="h-price">Прейскурант</h2>
-        <p>Цена фиксированная и&nbsp;названа сразу. Итог зависит от&nbsp;объёма — считаем на&nbsp;первой примерке.</p>
-      </div>
-
-      <div class="tag">
-        <span class="pct">−40%</span>
-        <b>Стартовые цены — на&nbsp;первые 5&nbsp;кейсов</b>
-        <p>За&nbsp;отзыв и&nbsp;право показать работу в&nbsp;портфолио. Дальше — −25%, потом цены рынка.</p>
-      </div>
-
-      <div class="price-groups">
-        <div class="group">
-          <h3>Сайты</h3>
-          <ul>
-            <li data-service="Таплинк базовый"><span class="name">Таплинк базовый</span><span class="dots"></span><span class="price">от&nbsp;21&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Таплинк под ключ"><span class="name">Таплинк под ключ</span><span class="dots"></span><span class="price">от&nbsp;27&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Таплинк многостраничный"><span class="name">Таплинк многостраничный</span><span class="dots"></span><span class="price">от&nbsp;36&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Лендинг «Старт»"><span class="name">Лендинг «Старт»</span><span class="dots"></span><span class="price">от&nbsp;30&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Лендинг «Бизнес»"><span class="name">Лендинг «Бизнес»</span><span class="dots"></span><span class="price">от&nbsp;54&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Кинолендинг с AI-видео"><span class="name">Кинолендинг с&nbsp;AI-видео</span><span class="dots"></span><span class="price">от&nbsp;108&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Сайт до 5 страниц"><span class="name">Сайт до&nbsp;5&nbsp;страниц</span><span class="dots"></span><span class="price">от&nbsp;120&nbsp;000&nbsp;₽</span></li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Бренд</h3>
-          <ul>
-            <li data-service="Логотип"><span class="name">Логотип</span><span class="dots"></span><span class="price">от&nbsp;18&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Фирстиль «Базовый»"><span class="name">Фирстиль «Базовый»</span><span class="dots"></span><span class="price">от&nbsp;32&nbsp;400&nbsp;₽</span></li>
-            <li data-service="Фирстиль «Расширенный»"><span class="name">Фирстиль «Расширенный»</span><span class="dots"></span><span class="price">от&nbsp;50&nbsp;400&nbsp;₽</span></li>
-            <li data-service="Брендбук"><span class="name">Брендбук</span><span class="dots"></span><span class="price">от&nbsp;90&nbsp;000&nbsp;₽</span></li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Видео</h3>
-          <ul>
-            <li data-service="Монтаж рилса из видео клиента"><span class="name">Монтаж рилса из&nbsp;видео клиента</span><span class="dots"></span><span class="price">от&nbsp;2&nbsp;400&nbsp;₽</span></li>
-            <li data-service="Рилс с AI-сценой"><span class="name">Рилс с&nbsp;AI-сценой</span><span class="dots"></span><span class="price">от&nbsp;6&nbsp;000&nbsp;₽</span></li>
-            <li data-service="10 рилсов в месяц"><span class="name">10&nbsp;рилсов в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;24&nbsp;000&nbsp;₽</span></li>
-          </ul>
-        </div>
-        <div class="group">
-          <h3>Поддержка</h3>
-          <ul>
-            <li data-service="Поддержка «Старт» в месяц"><span class="name">Поддержка «Старт» в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;6&nbsp;000&nbsp;₽</span></li>
-            <li data-service="Поддержка «Стандарт» в месяц"><span class="name">Поддержка «Стандарт» в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;7&nbsp;500&nbsp;₽</span></li>
-            <li data-service="Поддержка «Активный» в месяц"><span class="name">Поддержка «Активный» в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;15&nbsp;000&nbsp;₽</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- Работы -->
     <section aria-labelledby="h-works">
       <div class="sec-head">
         <span class="n" aria-hidden="true">02</span>
         <h2 id="h-works">Работы</h2>
-        <p>Две работы открыты по&nbsp;ссылке, три — концепты для&nbsp;ниш, куда ателье идёт.</p>
+        <p>Знакомьтесь с нашими работами. Живые сайты можно открыть, концепты отмечены отдельно.</p>
       </div>
 
       <div class="works">
@@ -392,6 +389,62 @@
       </div>
     </section>
 
+    <!-- Услуги и цены -->
+    <section aria-labelledby="h-price" class="rise d4">
+      <div class="sec-head">
+        <span class="n" aria-hidden="true">01</span>
+        <h2 id="h-price">Прейскурант</h2>
+        <p>Сначала обсудим задачу и согласуем стоимость. Здесь — стартовые цены, чтобы вам было проще сориентироваться.</p>
+      </div>
+
+      <div class="tag">
+        <span class="pct">−40%</span>
+        <b>Стартовые цены — на&nbsp;первые 5&nbsp;кейсов</b>
+        <p>За&nbsp;отзыв и&nbsp;право показать работу в&nbsp;портфолио. Дальше — −25%, потом цены рынка.</p>
+      </div>
+
+      <div class="price-groups">
+        <div class="group">
+          <h3>Сайты</h3>
+          <ul>
+            <li data-service="Таплинк базовый"><span class="name">Таплинк базовый</span><span class="dots"></span><span class="price">от&nbsp;21&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Таплинк под ключ"><span class="name">Таплинк под ключ</span><span class="dots"></span><span class="price">от&nbsp;27&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Таплинк многостраничный"><span class="name">Таплинк многостраничный</span><span class="dots"></span><span class="price">от&nbsp;36&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Лендинг «Старт»"><span class="name">Лендинг «Старт»</span><span class="dots"></span><span class="price">от&nbsp;30&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Лендинг «Бизнес»"><span class="name">Лендинг «Бизнес»</span><span class="dots"></span><span class="price">от&nbsp;54&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Кинолендинг с AI-видео"><span class="name">Кинолендинг с&nbsp;AI-видео</span><span class="dots"></span><span class="price">от&nbsp;108&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Сайт до 5 страниц"><span class="name">Сайт до&nbsp;5&nbsp;страниц</span><span class="dots"></span><span class="price">от&nbsp;120&nbsp;000&nbsp;₽</span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Бренд</h3>
+          <ul>
+            <li data-service="Логотип"><span class="name">Логотип</span><span class="dots"></span><span class="price">от&nbsp;18&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Фирстиль «Базовый»"><span class="name">Фирстиль «Базовый»</span><span class="dots"></span><span class="price">от&nbsp;32&nbsp;400&nbsp;₽</span></li>
+            <li data-service="Фирстиль «Расширенный»"><span class="name">Фирстиль «Расширенный»</span><span class="dots"></span><span class="price">от&nbsp;50&nbsp;400&nbsp;₽</span></li>
+            <li data-service="Брендбук"><span class="name">Брендбук</span><span class="dots"></span><span class="price">от&nbsp;90&nbsp;000&nbsp;₽</span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Видео</h3>
+          <ul>
+            <li data-service="Монтаж рилса из видео клиента"><span class="name">Монтаж рилса из&nbsp;видео клиента</span><span class="dots"></span><span class="price">от&nbsp;2&nbsp;400&nbsp;₽</span></li>
+            <li data-service="Рилс с AI-сценой"><span class="name">Рилс с&nbsp;AI-сценой</span><span class="dots"></span><span class="price">от&nbsp;6&nbsp;000&nbsp;₽</span></li>
+            <li data-service="10 рилсов в месяц"><span class="name">10&nbsp;рилсов в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;24&nbsp;000&nbsp;₽</span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Поддержка</h3>
+          <ul>
+            <li data-service="Поддержка «Старт» в месяц"><span class="name">Поддержка «Старт» в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;6&nbsp;000&nbsp;₽</span></li>
+            <li data-service="Поддержка «Стандарт» в месяц"><span class="name">Поддержка «Стандарт» в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;7&nbsp;500&nbsp;₽</span></li>
+            <li data-service="Поддержка «Активный» в месяц"><span class="name">Поддержка «Активный» в&nbsp;месяц</span><span class="dots"></span><span class="price">от&nbsp;15&nbsp;000&nbsp;₽</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
     <!-- Призыв -->
     <section class="final" aria-labelledby="h-final">
       <h2 id="h-final">Снимем <em>мерку</em> с&nbsp;вашего бизнеса</h2>
@@ -409,23 +462,6 @@
   <span>Сайт, Карты и&nbsp;видео по&nbsp;вашей мерке · 2026</span>
 </footer>
 
-<script>
-  // Переключатель темы: светлая ↔ тёмная, выбор хранится в этом браузере.
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('themeBtn');
-    function isDark() {
-      var t = root.getAttribute('data-theme');
-      return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    function label() { btn.textContent = isDark() ? 'Светлая' : 'Тёмная'; }
-    btn.addEventListener('click', function () {
-      var next = isDark() ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('ha-theme', next); } catch (e) {}
-      label();
-    });
-    label();
-  })();
-</script>
+
 </body>
 </html>
